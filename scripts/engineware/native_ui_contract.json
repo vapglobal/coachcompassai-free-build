@@ -1,0 +1,82 @@
+{
+  "app_slug": "coachcompass",
+  "bundle_id": "ai.coachcompass.app",
+  "flows": [
+    {
+      "capabilities": [
+        "sign_in"
+      ],
+      "complete_capability_proof": false,
+      "credentials": false,
+      "id": "auth_entry",
+      "scenario": "native_auth_entry",
+      "sha256": "9126e8e64f08c03f9e682905136674c693e123c9ed58fefe8cc5816fee8f230b"
+    },
+    {
+      "capabilities": [
+        "sign_in"
+      ],
+      "complete_capability_proof": true,
+      "credentials": true,
+      "id": "password_session_restart",
+      "scenario": "password_session_restart",
+      "sha256": "587685f5f47737836189f63fb18a0164049fa0d1c7b4bf612c9519f21675691b"
+    },
+    {
+      "capabilities": [
+        "social_login"
+      ],
+      "complete_capability_proof": false,
+      "credentials": false,
+      "id": "oauth_apple_cancel",
+      "scenario": "oauth_apple_open_cancel",
+      "sha256": "6077c1b8e9e69f223f736134e95d5ad1e5738d65982325f47a75a6f469c6214d"
+    },
+    {
+      "capabilities": [
+        "social_login"
+      ],
+      "complete_capability_proof": false,
+      "credentials": false,
+      "id": "oauth_google_cancel",
+      "scenario": "oauth_google_open_cancel",
+      "sha256": "2607489b4f0509cd2873372e319968e8883c951296ef9a685ee2d52629f36135"
+    },
+    {
+      "capabilities": [
+        "subscriptions"
+      ],
+      "complete_capability_proof": false,
+      "credentials": true,
+      "id": "paywall_product_discovery",
+      "scenario": "native_product_discovery",
+      "sha256": "8418a1962389977ac8bddc546436c6367a2187209b64ed22338d76731c931c5a"
+    }
+  ],
+  "maestro_version": "2.11.0",
+  "not_implemented": [
+    "completed interactive OAuth",
+    "physical device",
+    "sandbox purchase",
+    "local StoreKit transaction tests"
+  ],
+  "qa_factory_contract_declared": false,
+  "qa_factory_required_receipts": [],
+  "required_capabilities": [
+    "account_creation",
+    "ai",
+    "health",
+    "kids_data",
+    "push",
+    "recording",
+    "sign_in",
+    "social_login",
+    "subscriptions",
+    "trial",
+    "ugc",
+    "web_payments",
+    "webview_wrapper"
+  ],
+  "schema": "ew.native-ui-contract/1",
+  "surface": "ios_simulator"
+}

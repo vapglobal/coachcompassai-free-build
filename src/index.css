@@ -1,0 +1,278 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* A whiteboard is maximized (useBoardMaximize): chrome that opts in steps out of the way. */
+html[data-board-maximized] [data-hide-when-maximized] {
+  display: none !important;
+}
+
+/* SmartCoach Design System - High Contrast for Outdoor Use */
+/* Team Pink: Bold, Athletic, High Visibility */
+
+@layer base {
+  :root {
+    /* Core: high contrast for sunlight readability. The darks carry a faint plum tint (hue 330) so the app reads
+       as one surface with the launch screen and the icon tile (#361123); text stays near-white. */
+    --background: 330 35% 5%;
+    --foreground: 0 0% 98%;
+
+    --card: 330 28% 9%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 330 30% 7%;
+    --popover-foreground: 0 0% 98%;
+
+    /* Team Pink - Electric hot pink as primary */
+    --primary: 328 100% 54%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - plum charcoal */
+    --secondary: 330 16% 16%;
+    --secondary-foreground: 0 0% 98%;
+
+    /* Muted surfaces */
+    --muted: 330 18% 13%;
+    --muted-foreground: 330 6% 68%;
+
+    /* Accent - Hot pink glow */
+    --accent: 328 100% 54%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Status colors */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 45 93% 47%;
+    --warning-foreground: 0 0% 0%;
+
+    /* Borders and inputs */
+    --border: 330 16% 21%;
+    --input: 330 16% 16%;
+    --ring: 328 100% 54%;
+
+    --radius: 0.5rem;
+
+    /* Custom tokens */
+    --pink-glow: 328 100% 60%;
+    --pink-deep: 328 100% 45%;
+    --gradient-pink: linear-gradient(135deg, hsl(328, 100%, 54%), hsl(328, 100%, 40%));
+    --gradient-dark: linear-gradient(180deg, hsl(330, 28%, 9%), hsl(330, 35%, 5%));
+    --shadow-pink: 0 4px 30px -4px hsl(328 100% 54% / 0.4);
+    --shadow-glow: 0 0 20px hsl(328 100% 54% / 0.5);
+    --shadow-panel: 0 18px 42px -14px hsl(0 0% 0% / 0.65);
+    --shadow-control: 0 8px 20px -8px hsl(var(--primary) / 0.45);
+
+    /* Sidebar */
+    --sidebar-background: 330 32% 6%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 328 100% 54%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 330 18% 13%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 330 16% 19%;
+    --sidebar-ring: 328 100% 54%;
+  }
+
+  /* Light mode - high contrast for outdoor use */
+  .light {
+    --background: 0 0% 98%;
+    --foreground: 0 0% 4%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 4%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 4%;
+    
+    --secondary: 0 0% 92%;
+    --secondary-foreground: 0 0% 10%;
+    
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 40%;
+    
+    --border: 0 0% 85%;
+    --input: 0 0% 90%;
+    
+    --sidebar-background: 0 0% 96%;
+    --sidebar-foreground: 0 0% 20%;
+    --sidebar-accent: 0 0% 92%;
+    --sidebar-accent-foreground: 0 0% 10%;
+    --sidebar-border: 0 0% 85%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* High contrast text for outdoor visibility */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  .landing-page {
+    --primary: 328 100% 54%;
+    --primary-foreground: 0 0% 100%;
+    --ring: 328 100% 54%;
+  }
+  /* Large touch targets for outdoor/glove use */
+  .touch-target {
+    @apply min-h-[48px] min-w-[48px];
+  }
+
+  /* Pink glow effect */
+  .glow-pink {
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* Stat button flash animations */
+  .flash-green {
+    animation: flash-green 0.3s ease-out;
+  }
+
+  .flash-gold {
+    animation: flash-gold 0.3s ease-out;
+  }
+
+  /* Captain badge */
+  .captain-badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider;
+    background: var(--gradient-pink);
+    box-shadow: var(--shadow-pink);
+  }
+
+  /* Position card */
+  .position-card {
+    @apply p-3 rounded-lg border-2 transition-all duration-200;
+    @apply hover:border-primary hover:shadow-lg;
+  }
+
+  /* Hot swap button */
+  .hot-swap-btn {
+    @apply relative overflow-hidden font-bold uppercase tracking-wider;
+    @apply bg-destructive text-destructive-foreground;
+    @apply hover:bg-destructive/90 active:scale-95;
+    @apply transition-all duration-150;
+  }
+
+  .hot-swap-btn::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent;
+    animation: shimmer 2s infinite;
+  }
+
+  /* Player availability toggle */
+  .availability-active {
+    @apply bg-success/20 border-success text-success;
+  }
+
+  .availability-inactive {
+    @apply bg-muted border-muted-foreground/30 text-muted-foreground;
+  }
+
+  /* Rating stars */
+  .rating-star {
+    @apply w-5 h-5 transition-all duration-150;
+  }
+
+  .rating-star-filled {
+    @apply text-primary;
+  }
+
+  .rating-star-empty {
+    @apply text-muted-foreground/40;
+  }
+
+  /* Lineup grid */
+  .lineup-grid {
+    @apply grid gap-2;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+
+  /* Stat tracker button */
+  .stat-btn {
+    @apply flex flex-col items-center justify-center gap-2 p-4 rounded-xl;
+    @apply border-2 border-border bg-card text-card-foreground;
+    @apply active:scale-95 transition-all duration-150;
+    @apply touch-target;
+  }
+
+  .stat-btn:active {
+    @apply border-primary bg-primary/10;
+  }
+}
+
+@layer utilities {
+  /* Text utilities for outdoor visibility */
+  .text-giant {
+    @apply text-4xl md:text-5xl lg:text-6xl;
+  }
+
+  .text-scoreboard {
+    @apply text-6xl md:text-7xl lg:text-8xl font-black tabular-nums;
+  }
+}
+
+@keyframes flash-green {
+  0% {
+    background-color: hsl(142, 76%, 36%);
+    transform: scale(1.05);
+  }
+  100% {
+    background-color: transparent;
+    transform: scale(1);
+  }
+}
+
+@keyframes flash-gold {
+  0% {
+    background-color: hsl(45, 93%, 47%);
+    transform: scale(1.05);
+  }
+  100% {
+    background-color: transparent;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Scrollbar styling for dark theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(0, 0%, 8%);
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(0, 0%, 25%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(328, 100%, 54%);
+}

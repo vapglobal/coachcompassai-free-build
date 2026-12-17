@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>CoachCompass Card</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
+	<!-- Both versions and the category list are stamped by fastlane/ios_push_setup.rb:
+	     versions equal the containing app's, categories come from notification_categories.json
+	     (cardCategories, exported from the myc push catalog). -->
+	<key>CFBundleShortVersionString</key>
+	<string>0.0.0</string>
+	<key>CFBundleVersion</key>
+	<string>0</string>
+	<key>NSExtension</key>
+	<dict>
+		<key>NSExtensionAttributes</key>
+		<dict>
+			<key>UNNotificationExtensionCategory</key>
+			<array>
+				<string>coach.moment</string>
+				<string>coach.lineup</string>
+				<string>coach.game_plan</string>
+				<string>coach.practice</string>
+				<string>cc.actionable</string>
+				<string>EW_OWNER_UPDATE</string>
+			</array>
+			<!-- 2026-11-04 owner order (never blank): iOS itself draws the alert title and body under the card
+			     (DefaultContentHidden false), and the space reserved before the card paints is a thin strip
+			     (ratio 0.1), so a card that fails to load on the phone shows the alert text, not a big blank panel.
+			     A card that loads grows itself through preferredContentSize. -->
+			<key>UNNotificationExtensionInitialContentSizeRatio</key>
+			<real>0.1</real>
+			<key>UNNotificationExtensionDefaultContentHidden</key>
+			<false/>
+			<key>UNNotificationExtensionUserInteractionEnabled</key>
+			<true/>
+		</dict>
+		<key>NSExtensionPointIdentifier</key>
+		<string>com.apple.usernotifications.content-extension</string>
+		<!-- 2026-10-28: storyboard-loaded like Xcode's template (the principal-class path drew a
+		     blank card on device). MainInterface.storyboard names NotificationViewController. -->
+		<key>NSExtensionMainStoryboard</key>
+		<string>MainInterface</string>
+	</dict>
+</dict>
+</plist>

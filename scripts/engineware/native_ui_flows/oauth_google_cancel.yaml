@@ -1,0 +1,14 @@
+appId: "ai.coachcompass.app"
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    text: "Sign [Ii]n"
+    index: 0
+- assertVisible: "Email"
+- assertVisible: "Password"
+- takeScreenshot: "${MAESTRO_SAFE_SCREENSHOT}"
+- tapOn: "Continue with Google"
+- assertVisible: "Cancel|Done"
+- tapOn: "Cancel|Done"
+- assertVisible: "Continue with Google"

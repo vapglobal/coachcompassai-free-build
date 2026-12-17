@@ -1,0 +1,151 @@
+{
+  "slug": "marin-heat",
+  "name": "Marin Heat Flag Football",
+  "sport": "flag_football",
+  "basis": "league",
+  "season": "2026-27",
+  "tags": ["no_run_zone", "downs_possession", "blitz", "qb_run", "timeouts", "scoring"],
+  "note": "From the Girls On Fire 5v5 rulebook shipped in the app (public/docs) and the league's rules page. Where the two differ, the rulebook wins: it puts the no-run zone before the goal line only.",
+  "divisions": [
+    { "id": "spark", "label": "Spark", "grades": [2, 4] },
+    { "id": "ignite", "label": "Ignite", "grades": [5, 6] },
+    { "id": "blaze", "label": "Blaze", "grades": [7, 8] }
+  ],
+  "field": {
+    "playingYards": 50,
+    "firstDownLines": [25, 50],
+    "possessionStart": 5,
+    "downs": 4,
+    "zones": [
+      { "id": "no_run_goal", "label": "No-run zone at the goal", "from": 45, "to": 50 }
+    ]
+  },
+  "rules": [
+    {
+      "id": "no-run-goal",
+      "severity": "must",
+      "title": "No-run zone",
+      "message": "No-run zone (inside the 5): every play must be a pass, even with a handoff.",
+      "when": { "all": [
+        { "fact": "possession", "value": "offense" },
+        { "fact": "phase", "value": "scrimmage" },
+        { "fact": "zone", "value": "no_run_goal" }
+      ] },
+      "tags": ["no_run_zone"],
+      "priority": 1,
+      "source": { "page": 5, "doc": "Girls On Fire 5v5 rulebook, Section 5 Article 2" }
+    },
+    {
+      "id": "fourth-down-short",
+      "severity": "info",
+      "title": "4th down",
+      "message": "4th down: go for it, or punt if you are not close to midfield (the ball goes to their 5-yard line).",
+      "when": { "all": [
+        { "fact": "possession", "value": "offense" },
+        { "fact": "phase", "value": "scrimmage" },
+        { "fact": "down", "value": 4 },
+        { "fact": "beforeMidfield", "value": true }
+      ] },
+      "tags": ["downs_possession"],
+      "priority": 5,
+      "source": { "page": 2, "doc": "Girls On Fire 5v5 rulebook" }
+    },
+    {
+      "id": "fourth-down-last",
+      "severity": "info",
+      "title": "Last down",
+      "message": "Last down of this set: if you do not score, they start at their own 5-yard line.",
+      "when": { "all": [
+        { "fact": "possession", "value": "offense" },
+        { "fact": "phase", "value": "scrimmage" },
+        { "fact": "down", "value": 4 },
+        { "fact": "beforeMidfield", "value": false }
+      ] },
+      "tags": ["downs_possession"],
+      "priority": 5,
+      "source": { "unit": 5362, "page": 1, "doc": "Marin Heat rules page" }
+    },
+    {
+      "id": "qb-run",
+      "severity": "info",
+      "title": "QB run",
+      "message": "The QB cannot run past the line of scrimmage on any play. Pass or hand off.",
+      "when": { "all": [
+        { "fact": "possession", "value": "offense" },
+        { "fact": "phase", "value": "scrimmage" },
+        { "fact": "playInDrive", "value": 1 }
+      ] },
+      "tags": ["qb_run"],
+      "priority": 20,
+      "once": "drive",
+      "source": { "unit": 5366, "page": 1, "doc": "Marin Heat rules page" }
+    },
+    {
+      "id": "blitz",
+      "severity": "info",
+      "title": "Blitz",
+      "message": "One blitz per drive, one blitzer starting 7+ yards back with a hand raised before the snap.",
+      "when": { "all": [
+        { "fact": "possession", "value": "defense" },
+        { "fact": "phase", "value": "scrimmage" },
+        { "not": { "fact": "division", "value": "spark" } }
+      ] },
+      "tags": ["blitz"],
+      "priority": 10,
+      "once": "drive",
+      "source": { "unit": 5365, "page": 1, "doc": "Marin Heat rules page" }
+    },
+    {
+      "id": "blitz-spark",
+      "severity": "must",
+      "title": "No blitz",
+      "message": "Spark division: no blitzing. Defenders cannot rush the QB.",
+      "when": { "all": [
+        { "fact": "possession", "value": "defense" },
+        { "fact": "phase", "value": "scrimmage" },
+        { "fact": "division", "value": "spark" }
+      ] },
+      "tags": ["blitz"],
+      "priority": 1,
+      "once": "drive",
+      "source": { "unit": 5365, "page": 1, "doc": "Marin Heat rules page" }
+    },
+    {
+      "id": "timeout-late",
+      "severity": "info",
+      "title": "Timeout",
+      "message": "Late in the half: you get one 30-second timeout per half.",
+      "when": { "all": [
+        { "fact": "timeRemaining", "op": "lte", "value": 120 },
+        { "fact": "timeoutsRemaining", "op": "gte", "value": 1 }
+      ] },
+      "tags": ["timeouts"],
+      "priority": 15,
+      "once": "half",
+      "source": { "page": 6, "doc": "Girls On Fire 5v5 rulebook, Clock settings" }
+    },
+    {
+      "id": "pat",
+      "severity": "info",
+      "title": "PAT",
+      "message": "After a touchdown the coach picks: 1 point from the 5 (pass only) or 2 points from the 10 (run or pass).",
+      "when": { "fact": "phase", "value": "pat" },
+      "tags": ["scoring", "no_run_zone"],
+      "priority": 1,
+      "source": { "unit": 5363, "page": 1, "doc": "Marin Heat rules page" }
+    },
+    {
+      "id": "interception",
+      "severity": "info",
+      "title": "Interception",
+      "message": "After an interception the new offense starts where the defender was downed, not at the 5-yard line.",
+      "when": { "all": [
+        { "fact": "lastResult", "value": "turnover" },
+        { "fact": "playInDrive", "value": 1 }
+      ] },
+      "tags": ["downs_possession"],
+      "priority": 5,
+      "source": { "unit": 5366, "page": 1, "doc": "Marin Heat rules page" }
+    }
+  ]
+}

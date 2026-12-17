@@ -1,0 +1,228 @@
+# iOS TestFlight pipeline for CoachCompass (EngineWare).
+# The ios/ native project is intentionally NOT committed (Windows dev machines
+# must never run `cap add ios`); this workflow regenerates it on the mac runner.
+#
+# Required repo SECRETS:
+#   ASC_KEY_ID, ASC_ISSUER_ID, ASC_PRIVATE_KEY_B64, APPLE_TEAM_ID,
+#   MATCH_GIT_URL, MATCH_GIT_BASIC_AUTHORIZATION, MATCH_PASSWORD
+# Required repo VARIABLES:
+#   VITE_API_URL
+
+name: iOS TestFlight
+
+on:
+  workflow_dispatch: {}
+
+# One build runs at a time; GitHub keeps only the newest pending run, so a burst
+# of Lovable commits collapses into a single follow-up build of the latest main.
+concurrency:
+  group: ios-testflight
+  cancel-in-progress: false
+
+jobs:
+  build-and-upload:
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      # Build number = run_number + BUILD_NUMBER_OFFSET (repo variable, default 0). The offset lets a second
+      # build host (the engineware-ai org copy, used when the vapglobal account cannot start runs) upload
+      # builds that are always higher than the ones Apple already holds.
+      - name: Resolve build number
+        run: echo "EW_BUILD_NUMBER=$(( ${{ github.run_number }} + ${{ vars.BUILD_NUMBER_OFFSET || 0 }} ))" >> "$GITHUB_ENV"
+
+      - name: Fail fast if secrets are missing
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          MATCH_GIT_URL: ${{ secrets.MATCH_GIT_URL }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          missing=""
+          [ -z "$ASC_KEY_ID" ] && missing="$missing ASC_KEY_ID"
+          [ -z "$MATCH_GIT_URL" ] && missing="$missing MATCH_GIT_URL"
+          [ -z "$APPLE_TEAM_ID" ] && missing="$missing APPLE_TEAM_ID"
+          if [ -n "$missing" ]; then
+            echo "::error::Missing repo secrets:$missing — see fastlane/README_SECRETS.md"
+            exit 1
+          fi
+
+      # Long-press card gate: compiles the real card for the simulator and renders every category.
+      - name: Render every long-press card on the iOS simulator
+        uses: ./.github/actions/card-render
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify one-icon rule (every icon derives from the engineware-core master)
+        run: node scripts/check-brand-icons.mjs
+
+      - name: Build web bundle
+        env:
+          VITE_API_URL: ${{ vars.VITE_API_URL || 'https://coachcompass.engineware.ai/api' }}
+          VITE_SUPABASE_PROJECT_ID: "symbuuyniyihesjuuojw"
+          VITE_SUPABASE_URL: "https://symbuuyniyihesjuuojw.supabase.co"
+          VITE_SUPABASE_PUBLISHABLE_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN5bWJ1dXluaXlpaGVzanV1b2p3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njk4MTQyMzMsImV4cCI6MjA4NTM5MDIzM30.x43cr-kiVgXVMXXzDEdSiXa04ERJPt4W008ruk9e48Q"
+        run: npm run build
+
+      - name: EngineWare content sensitivity gate (pre-flight, blocks the build)
+        # Rules and code come from engineware-core (mycdb.appstore.content_gate install). Real names, internal
+        # build steps, secrets, internal hosts, admin screens and source maps fail the build here.
+        run: |
+          if [ -f scripts/engineware/content_gate.py ]; then
+            python3 scripts/engineware/content_gate.py scan --rules scripts/engineware/content_gate.rules.json
+          else
+            echo "::error::scripts/engineware/content_gate.py missing: run python -m mycdb.appstore.content_gate install"; exit 1
+          fi
+
+      - name: Keep marketing films out of the app bundle (web only)
+        run: rm -rf dist/films
+
+      - name: Cache CocoaPods downloads
+        uses: actions/cache@v4
+        with:
+          path: ~/Library/Caches/CocoaPods
+          key: pods-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: pods-${{ runner.os }}-
+
+      - name: Add iOS platform (regenerated fresh — never committed)
+        run: npx cap add ios
+
+      - name: Generate iOS icons + splash from assets/
+        run: npx --yes @capacitor/assets generate --ios
+
+      - name: Sync web bundle into iOS project
+        run: npx cap sync ios
+
+      - name: Verify StoreKit 2 plugin is linked (In-App Purchase, App Review Guideline 3.1.1)
+        # In-App Purchase needs no entitlements-file key; the capability lives on the App ID (enabled by
+        # default for new IDs and by fastlane match/automatic signing). This step only proves cap sync picked
+        # up @capgo/native-purchases so the paywall cannot ship without StoreKit.
+        run: |
+          set -e
+          grep -rqi "NativePurchases" ios/App/CapApp-SPM ios/App/Podfile ios/App/App/capacitor.config.json 2>/dev/null             || { echo "::error::@capgo/native-purchases is not linked into the iOS project"; exit 1; }
+          echo "StoreKit 2 plugin linked"
+
+      - name: Wire native push token callbacks
+        run: node scripts/stamp-ios-push.mjs
+
+      - name: Enable saved documents and declare file access
+        run: node scripts/stamp-ios-files.mjs
+
+      - name: Add push entitlement (APNs aps-environment)
+        run: |
+          set -e
+          cd ios/App
+          cat > App/App.entitlements <<'EOT'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>aps-environment</key>
+            <string>production</string>
+          </dict>
+          </plist>
+          EOT
+          sed -i '' 's/^          //' App/App.entitlements
+          plutil -lint App/App.entitlements
+          ruby -e 'f="App.xcodeproj/project.pbxproj"; s=File.read(f);
+            n=s.gsub!(/INFOPLIST_FILE = App\/Info\.plist;/,
+              "INFOPLIST_FILE = App/Info.plist;\n\t\t\t\tCODE_SIGN_ENTITLEMENTS = \"App/App.entitlements\";");
+            abort("pbxproj anchor not found") unless n; File.write(f,s)'
+          grep -c CODE_SIGN_ENTITLEMENTS App.xcodeproj/project.pbxproj
+
+      - name: Stamp version, export compliance, and OAuth callback scheme
+        run: |
+          set -e
+          MARKETING_VERSION=$(node -p "require('./package.json').version")
+          echo "Marketing version: $MARKETING_VERSION (build $EW_BUILD_NUMBER)"
+          cd ios/App
+          xcrun agvtool new-marketing-version "$MARKETING_VERSION" || true
+          plutil -replace CFBundleShortVersionString -string "$MARKETING_VERSION" App/Info.plist
+          plutil -replace ITSAppUsesNonExemptEncryption -bool false App/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes array" App/Info.plist 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes:0 dict" App/Info.plist 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes:0:CFBundleURLName string ai.coachcompass.app" App/Info.plist 2>/dev/null || \
+            /usr/libexec/PlistBuddy -c "Set :CFBundleURLTypes:0:CFBundleURLName ai.coachcompass.app" App/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes array" App/Info.plist 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes:0 string ai.coachcompass.app" App/Info.plist 2>/dev/null || \
+            /usr/libexec/PlistBuddy -c "Set :CFBundleURLTypes:0:CFBundleURLSchemes:0 ai.coachcompass.app" App/Info.plist
+          echo "--- Info.plist after stamp ---"
+          plutil -p App/Info.plist | grep -E 'CFBundleShortVersionString|ITSAppUsesNonExemptEncryption|CFBundleURL'
+
+      - name: Allow every orientation on iPhone and iPad
+        # The board screens (whiteboard, Game Day) must work sideways and upside down on phones and tablets.
+        # All four on both idioms (iPad needs them for multitasking; iOS simply never rotates a notched iPhone
+        # to upside-down). No orientation lock exists in capacitor.config.ts.
+        run: |
+          set -e
+          cd ios/App
+          plutil -replace UISupportedInterfaceOrientations -json '["UIInterfaceOrientationPortrait","UIInterfaceOrientationPortraitUpsideDown","UIInterfaceOrientationLandscapeLeft","UIInterfaceOrientationLandscapeRight"]' App/Info.plist
+          plutil -replace UISupportedInterfaceOrientations~ipad -json '["UIInterfaceOrientationPortrait","UIInterfaceOrientationPortraitUpsideDown","UIInterfaceOrientationLandscapeLeft","UIInterfaceOrientationLandscapeRight"]' App/Info.plist
+          plutil -lint App/Info.plist
+          plutil -p App/Info.plist | grep -A6 'UISupportedInterfaceOrientations'
+
+      - name: Set iOS deployment target 15.0 (fixes ITMS-90068)
+        run: |
+          set -e
+          cd ios/App
+          if [ -f Podfile ]; then
+            sed -i '' "s/platform :ios, '[^']*'/platform :ios, '15.0'/" Podfile || true
+            sed -i '' 's/platform :ios, "[^"]*"/platform :ios, "15.0"/' Podfile || true
+            grep platform Podfile || true
+          fi
+          /usr/libexec/PlistBuddy -c "Add :MinimumOSVersion string 15.0" App/Info.plist 2>/dev/null || \
+          /usr/libexec/PlistBuddy -c "Set :MinimumOSVersion 15.0" App/Info.plist
+          plutil -p App/Info.plist | grep MinimumOSVersion
+
+      - name: Apple platforms kit - core tests and watchOS SDK
+        # Kit: native/apple-platforms-kit (vendored from the EngineWare platform). The watch app is built by gym as a
+        # dependency of the App scheme, so the watchOS platform must be installed on the runner.
+        run: |
+          set -e
+          (cd native/apple-platforms-kit && swift test)
+          if ! xcodebuild -showsdks | grep -qi watchos; then xcodebuild -downloadPlatform watchOS; fi
+          xcodebuild -showsdks | grep -i watchos
+
+      - name: Decode App Store Connect API key
+        env:
+          ASC_PRIVATE_KEY_B64: ${{ secrets.ASC_PRIVATE_KEY_B64 }}
+        run: |
+          mkdir -p ~/private_keys
+          echo "$ASC_PRIVATE_KEY_B64" | base64 --decode > ~/private_keys/AuthKey.p8
+
+      - name: Build, sign, and upload to TestFlight
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          MATCH_GIT_URL: ${{ secrets.MATCH_GIT_URL }}
+          MATCH_GIT_BASIC_AUTHORIZATION: ${{ secrets.MATCH_GIT_BASIC_AUTHORIZATION }}
+          MATCH_PASSWORD: ${{ secrets.MATCH_PASSWORD }}
+          BUILD_NUMBER: ${{ env.EW_BUILD_NUMBER }}
+        run: fastlane ios beta
+
+      - name: Distribute to internal TestFlight group (non-fatal)
+        continue-on-error: true
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          BUILD_NUMBER: ${{ env.EW_BUILD_NUMBER }}
+        run: ruby fastlane/asc_distribute_internal.rb || true
+
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          path: |
+            ~/Library/Logs/gym
+            /tmp/xcodebuild_logs
+          if-no-files-found: ignore

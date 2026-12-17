@@ -1,0 +1,42 @@
+# Long-press card gate (2026-10-28), shared by ios-testflight.yml (before every TestFlight build)
+# and ios-card-render.yml (every push that touches ios-native/). The card shipped blank to the
+# owner's phone because no step ever ran its Swift before TestFlight. This compiles the real card
+# source (ios-native/Package.swift) for the iOS simulator and renders every category's fixture
+# through NotificationViewController.render(...): a crash, an unsized card, a header off the top or
+# a missing required action (Approve, +10%, custom amount, Mark reviewed ...) fails the job.
+# One PNG per category is uploaded as the card-snapshots artifact.
+name: Render long-press cards
+description: Compile the notification card for the iOS simulator and render every category
+runs:
+  using: composite
+  steps:
+    - name: Compile and render on the simulator
+      shell: bash
+      working-directory: ios-native
+      run: |
+        set -eo pipefail
+        plutil -lint NotificationContent/Info.plist
+        # Never blank (2026-11-04): iOS must draw the alert text itself, so a card that fails to load
+        # on a phone still shows the push. The simulator below cannot prove the phone's host load.
+        test "$(/usr/libexec/PlistBuddy -c 'Print :NSExtension:NSExtensionAttributes:UNNotificationExtensionDefaultContentHidden' NotificationContent/Info.plist)" = "false"
+        ibtool --errors --warnings --output-format human-readable-text --compile "$RUNNER_TEMP/MainInterface.storyboardc" NotificationContent/MainInterface.storyboard
+        UDID=$(xcrun simctl list devices available -j | python3 -c 'import json,sys
+        d=json.load(sys.stdin)["devices"]
+        phones=[x for k in sorted(d) if "iOS" in k for x in d[k] if x["name"].startswith("iPhone")]
+        print(phones[-1]["udid"])')
+        SCHEME=$(xcodebuild -list -json | python3 -c 'import json,sys
+        w=json.load(sys.stdin); s=(w.get("workspace") or w.get("project") or {}).get("schemes", [])
+        print(next((x for x in s if x.endswith("-Package")), s[0]))')
+        echo "Simulator $UDID, scheme $SCHEME"
+        TEST_RUNNER_CARD_SNAPSHOT_DIR="$RUNNER_TEMP/card-snapshots" xcodebuild test -scheme "$SCHEME" -destination "id=$UDID" 2>&1 | tee "$RUNNER_TEMP/card-test.log" | tail -n 120
+        ls "$RUNNER_TEMP/card-snapshots" | wc -l
+
+    - name: Upload long-press card snapshots
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: card-snapshots-${{ github.run_id }}-${{ github.run_attempt }}
+        path: |
+          ${{ runner.temp }}/card-snapshots
+          ${{ runner.temp }}/card-test.log
+        if-no-files-found: warn

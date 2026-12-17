@@ -1,0 +1,27 @@
+appId: "ai.coachcompass.app"
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    text: "Sign [Ii]n"
+    index: 0
+- assertVisible: "Email"
+- assertVisible: "Password"
+- takeScreenshot: "${MAESTRO_SAFE_SCREENSHOT}"
+- tapOn: "Email"
+- inputText: "${MAESTRO_QA_EMAIL}"
+- tapOn: "Password"
+- inputText: "${MAESTRO_QA_PASSWORD}"
+- tapOn:
+    text: "Sign [Ii]n"
+    index: 1
+- tapOn:
+    text: "Not now|Maybe later"
+    optional: true
+- assertVisible: "Account menu"
+- tapOn: "Account menu"
+- tapOn: "Settings"
+- tapOn: "Plans & upgrade"
+- assertNotVisible: "Plans are unavailable.*|Could not load App Store prices.*|Price unavailable"
+- assertVisible: "Restore Purchases"
+- assertVisible: "\\$[0-9].*"

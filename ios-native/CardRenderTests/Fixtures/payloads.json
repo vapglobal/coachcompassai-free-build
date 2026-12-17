@@ -1,0 +1,449 @@
+{
+ "generated": "seeded by rich_push_kit from the manifest's cardCategories; replace with real-looking fixtures",
+ "fixtures": {
+  "coach.lineup": {
+   "title": "CoachCompass · test",
+   "subtitle": "",
+   "body": "Fixture body for coach.lineup: the long-press card must show this text.",
+   "cc": {
+    "media": {
+     "label": "Test",
+     "icon": "bell.fill",
+     "accent": "#2563EB",
+     "lines": [
+      "First detail line",
+      "Second detail line"
+     ]
+    }
+   }
+  },
+  "coach.game_plan": {
+   "title": "CoachCompass · test",
+   "subtitle": "",
+   "body": "Fixture body for coach.game_plan: the long-press card must show this text.",
+   "cc": {
+    "media": {
+     "label": "Test",
+     "icon": "bell.fill",
+     "accent": "#2563EB",
+     "lines": [
+      "First detail line",
+      "Second detail line"
+     ]
+    }
+   }
+  },
+  "coach.practice": {
+   "title": "CoachCompass · test",
+   "subtitle": "",
+   "body": "Fixture body for coach.practice: the long-press card must show this text.",
+   "cc": {
+    "media": {
+     "label": "Test",
+     "icon": "bell.fill",
+     "accent": "#2563EB",
+     "lines": [
+      "First detail line",
+      "Second detail line"
+     ]
+    }
+   }
+  },
+  "cc.actionable": {
+   "title": "CoachCompass · test",
+   "subtitle": "",
+   "body": "Fixture body for cc.actionable: the long-press card must show this text.",
+   "cc": {
+    "media": {
+     "label": "Test",
+     "icon": "bell.fill",
+     "accent": "#2563EB",
+     "lines": [
+      "First detail line",
+      "Second detail line"
+     ]
+    }
+   }
+  },
+  "coach.moment.mvp": {
+   "category": "coach.moment",
+   "title": "Who was today's MVP?",
+   "subtitle": "Tigers 42 - 38 Hawks",
+   "body": "Pick the player who stood out. Add a note the team will see.",
+   "cc": {
+    "media": {
+     "label": "COACHCOMPASS",
+     "accent": "#E5398D",
+     "icon": "trophy.fill"
+    },
+    "signals": {
+     "answer": "https://coachcompass.engineware.ai/api/push/signal/answer?m=fixture&sig=test",
+     "reply": "https://coachcompass.engineware.ai/api/push/signal/reply?m=fixture&sig=test",
+     "snooze": "https://coachcompass.engineware.ai/api/push/signal/snooze?m=fixture&sig=test",
+     "done": "https://coachcompass.engineware.ai/api/push/signal/done?m=fixture&sig=test"
+    },
+    "rich": {
+     "form": {
+      "fields": [
+       {
+        "id": "mvp",
+        "type": "pick",
+        "label": "MVP",
+        "required": true,
+        "options": [
+         {
+          "v": "p01",
+          "t": "#2 Ava R."
+         },
+         {
+          "v": "p02",
+          "t": "#3 Mia K."
+         },
+         {
+          "v": "p03",
+          "t": "#4 Zoe T."
+         },
+         {
+          "v": "p04",
+          "t": "#5 Lily M."
+         },
+         {
+          "v": "p05",
+          "t": "#6 Emma B."
+         },
+         {
+          "v": "p06",
+          "t": "#7 Nora L."
+         },
+         {
+          "v": "p07",
+          "t": "#8 Ella S."
+         },
+         {
+          "v": "p08",
+          "t": "#9 Ruby P."
+         },
+         {
+          "v": "p09",
+          "t": "#10 Iris D."
+         },
+         {
+          "v": "p10",
+          "t": "#11 Jade C."
+         },
+         {
+          "v": "p11",
+          "t": "#12 Maya H."
+         },
+         {
+          "v": "p12",
+          "t": "#13 Sara G."
+         },
+         {
+          "v": "p13",
+          "t": "#14 Tess W."
+         },
+         {
+          "v": "p14",
+          "t": "#15 Lena F."
+         },
+         {
+          "v": "p15",
+          "t": "#16 Cora N."
+         },
+         {
+          "v": "p16",
+          "t": "#17 Gwen J."
+         },
+         {
+          "v": "p17",
+          "t": "#18 Isla A."
+         },
+         {
+          "v": "p18",
+          "t": "#19 Kira E."
+         },
+         {
+          "v": "p19",
+          "t": "#20 Lucy V."
+         },
+         {
+          "v": "p20",
+          "t": "#21 Nina O."
+         },
+         {
+          "v": "p21",
+          "t": "#22 Owen Y."
+         },
+         {
+          "v": "p22",
+          "t": "#23 Rosa Z."
+         },
+         {
+          "v": "p23",
+          "t": "#24 Vera Q."
+         },
+         {
+          "v": "p24",
+          "t": "#25 Wren U."
+         }
+        ]
+       },
+       {
+        "id": "note",
+        "type": "text",
+        "label": "Note for the team",
+        "placeholder": "What did they do well?"
+       }
+      ],
+      "submit": {
+       "t": "Save",
+       "signal": "answer"
+      }
+     }
+    }
+   }
+  },
+  "coach.moment.effort": {
+   "category": "coach.moment",
+   "title": "Rate today's effort",
+   "subtitle": "Tuesday practice",
+   "body": "Two quick ratings, 0 to 10.",
+   "cc": {
+    "media": {
+     "label": "COACHCOMPASS",
+     "accent": "#E5398D",
+     "icon": "figure.run"
+    },
+    "signals": {
+     "answer": "https://coachcompass.engineware.ai/api/push/signal/answer?m=fixture&sig=test",
+     "reply": "https://coachcompass.engineware.ai/api/push/signal/reply?m=fixture&sig=test",
+     "snooze": "https://coachcompass.engineware.ai/api/push/signal/snooze?m=fixture&sig=test",
+     "done": "https://coachcompass.engineware.ai/api/push/signal/done?m=fixture&sig=test"
+    },
+    "rich": {
+     "form": {
+      "fields": [
+       {
+        "id": "effort",
+        "type": "scale",
+        "label": "Team effort",
+        "min": 0,
+        "max": 10,
+        "required": true
+       },
+       {
+        "id": "focus",
+        "type": "scale",
+        "label": "Focus",
+        "min": 0,
+        "max": 10
+       },
+       {
+        "id": "note",
+        "type": "text",
+        "label": "Anything to remember?",
+        "placeholder": "Type a note"
+       }
+      ],
+      "submit": {
+       "t": "Save",
+       "signal": "answer"
+      }
+     }
+    }
+   }
+  },
+  "coach.moment.practice_rating": {
+   "category": "coach.moment",
+   "title": "How did practice go?",
+   "subtitle": "Thursday practice",
+   "body": "Rate it and pick the drills to keep and to change.",
+   "cc": {
+    "media": {
+     "label": "COACHCOMPASS",
+     "accent": "#E5398D",
+     "icon": "sportscourt.fill"
+    },
+    "signals": {
+     "answer": "https://coachcompass.engineware.ai/api/push/signal/answer?m=fixture&sig=test",
+     "reply": "https://coachcompass.engineware.ai/api/push/signal/reply?m=fixture&sig=test",
+     "snooze": "https://coachcompass.engineware.ai/api/push/signal/snooze?m=fixture&sig=test",
+     "done": "https://coachcompass.engineware.ai/api/push/signal/done?m=fixture&sig=test"
+    },
+    "rich": {
+     "form": {
+      "fields": [
+       {
+        "id": "rating",
+        "type": "scale",
+        "label": "Overall",
+        "min": 0,
+        "max": 10,
+        "required": true
+       },
+       {
+        "id": "keep",
+        "type": "multi",
+        "label": "Top 3 drills",
+        "max": 3,
+        "options": [
+         {
+          "v": "d1",
+          "t": "Layup lines"
+         },
+         {
+          "v": "d2",
+          "t": "3-man weave"
+         },
+         {
+          "v": "d3",
+          "t": "Shell D"
+         },
+         {
+          "v": "d4",
+          "t": "Free throws"
+         },
+         {
+          "v": "d5",
+          "t": "Box out"
+         },
+         {
+          "v": "d6",
+          "t": "Closeouts"
+         },
+         {
+          "v": "d7",
+          "t": "Pick & roll"
+         },
+         {
+          "v": "d8",
+          "t": "Scrimmage"
+         }
+        ]
+       },
+       {
+        "id": "change",
+        "type": "multi",
+        "label": "Drills to change",
+        "max": 3,
+        "options": [
+         {
+          "v": "d1",
+          "t": "Layup lines"
+         },
+         {
+          "v": "d2",
+          "t": "3-man weave"
+         },
+         {
+          "v": "d3",
+          "t": "Shell D"
+         },
+         {
+          "v": "d4",
+          "t": "Free throws"
+         },
+         {
+          "v": "d5",
+          "t": "Box out"
+         },
+         {
+          "v": "d6",
+          "t": "Closeouts"
+         },
+         {
+          "v": "d7",
+          "t": "Pick & roll"
+         },
+         {
+          "v": "d8",
+          "t": "Scrimmage"
+         }
+        ]
+       }
+      ],
+      "submit": {
+       "t": "Save",
+       "signal": "answer"
+      }
+     }
+    }
+   }
+  },
+  "coach.moment.uplift": {
+   "category": "coach.moment",
+   "title": "Send the team a positive message",
+   "subtitle": "CoachCompass test",
+   "body": "A short, uplifting note to players and parents about today's game goes a long way.",
+   "cc": {
+    "media": {
+     "label": "COACHCOMPASS",
+     "accent": "#E5398D",
+     "icon": "megaphone.fill"
+    },
+    "signals": {
+     "answer": "https://coachcompass.engineware.ai/api/push/signal/answer?m=fixture&sig=test",
+     "reply": "https://coachcompass.engineware.ai/api/push/signal/reply?m=fixture&sig=test",
+     "snooze": "https://coachcompass.engineware.ai/api/push/signal/snooze?m=fixture&sig=test",
+     "done": "https://coachcompass.engineware.ai/api/push/signal/done?m=fixture&sig=test",
+     "preview": "https://coachcompass.engineware.ai/api/push/signal/preview?m=fixture&sig=test",
+     "send": "https://coachcompass.engineware.ai/api/push/signal/send?m=fixture&sig=test"
+    },
+    "rich": {
+     "form": {
+      "fields": [
+       {
+        "id": "text",
+        "type": "text",
+        "label": "Message to players and parents",
+        "required": true,
+        "prefill": "So proud of the effort and teamwork everyone showed today against Test Rivals. Thank you, players and parents, and see you at the next practice!"
+       }
+      ],
+      "submit": {
+       "t": "Save draft",
+       "signal": "answer"
+      },
+      "message": {
+       "field": "text",
+       "send": "send",
+       "preview": "preview",
+       "to": "players and parents"
+      }
+     }
+    }
+   }
+  },
+  "coach.moment.parent_reminder": {
+   "category": "coach.moment",
+   "title": "Parent reminder",
+   "subtitle": "Snack duty this Saturday",
+   "body": "Remind the snack family for Saturday's 9:00 game.",
+   "cc": {
+    "media": {
+     "label": "COACHCOMPASS",
+     "accent": "#E5398D",
+     "icon": "sportscourt.fill"
+    },
+    "signals": {
+     "reply": "https://coachcompass.engineware.ai/api/push/signal/reply?m=fixture&sig=test",
+     "snooze": "https://coachcompass.engineware.ai/api/push/signal/snooze?m=fixture&sig=test",
+     "done": "https://coachcompass.engineware.ai/api/push/signal/done?m=fixture&sig=test"
+    },
+    "rich": {
+     "buttons": [
+      {
+       "id": "done",
+       "t": "Mark done"
+      },
+      {
+       "id": "snooze",
+       "t": "Snooze 1 hour"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,7 @@
+{
+  "source_repo": "engineware-ai/engineware-core",
+  "source_revision": "91df7410f3e36ad9076c571407c074e79b019cdd",
+  "source_path": "src/mycdb/payments/web/ew-pricing.js",
+  "target": "src/generated/ew-pricing.js",
+  "sha256": "295f2c4c775a87d8112f221869f8e2acdd606c1224a8aa00b3836089c639b0a8"
+}

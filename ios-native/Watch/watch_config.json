@@ -1,0 +1,325 @@
+{
+  "schema": 1,
+  "title": "CoachCompass",
+  "accent": "#F2B33D",
+  "link_host": "coachcompass.engineware.ai",
+  "background_signals": [
+    "snooze"
+  ],
+  "empty_text": "Pick a screen. Game Day can be locked for a game.",
+  "actions": [
+    {
+      "id": "play.break",
+      "label": "Break",
+      "icon": "play.fill",
+      "haptic": "start",
+      "live": true
+    },
+    {
+      "id": "log.gain",
+      "label": "Gain",
+      "icon": "arrow.up.right",
+      "input": {
+        "label": "Yards gained",
+        "min": 1,
+        "max": 60,
+        "start": 5,
+        "unit": "yd"
+      },
+      "live": true
+    },
+    {
+      "id": "log.loss",
+      "label": "Loss",
+      "icon": "arrow.down.right",
+      "input": {
+        "label": "Yards lost",
+        "min": 1,
+        "max": 30,
+        "start": 2,
+        "unit": "yd"
+      },
+      "live": true
+    },
+    {
+      "id": "log.incomplete",
+      "label": "Incomplete",
+      "icon": "xmark",
+      "live": true
+    },
+    {
+      "id": "log.td",
+      "label": "TD",
+      "icon": "flag.checkered",
+      "haptic": "success",
+      "live": true
+    },
+    {
+      "id": "log.turnover",
+      "label": "Turnover",
+      "icon": "arrow.left.arrow.right",
+      "haptic": "notification",
+      "live": true
+    },
+    {
+      "id": "log.flag",
+      "label": "Flag",
+      "icon": "flag.fill",
+      "live": true
+    },
+    {
+      "id": "log.pat",
+      "label": "Extra point",
+      "icon": "plus.circle",
+      "input": {
+        "label": "Points",
+        "min": 0,
+        "max": 2,
+        "start": 1,
+        "unit": "pt"
+      },
+      "live": true
+    },
+    {
+      "id": "game.timeout",
+      "label": "Timeout",
+      "icon": "pause.circle",
+      "confirm": true,
+      "live": true
+    },
+    {
+      "id": "game.undo",
+      "label": "Undo",
+      "icon": "arrow.uturn.backward",
+      "confirm": true,
+      "role": "destructive",
+      "live": true
+    },
+    {
+      "id": "nav.gameday",
+      "label": "Open Game Day",
+      "icon": "iphone",
+      "haptic": "click"
+    },
+    {
+      "id": "nav.practice",
+      "label": "Practice plan",
+      "icon": "figure.run",
+      "haptic": "click"
+    },
+    {
+      "id": "nav.drills",
+      "label": "Drills",
+      "icon": "list.bullet",
+      "haptic": "click"
+    },
+    {
+      "id": "nav.whiteboard",
+      "label": "Whiteboard",
+      "icon": "scribble",
+      "haptic": "click"
+    },
+    {
+      "id": "nav.stopwatch",
+      "label": "Stopwatch",
+      "icon": "stopwatch",
+      "haptic": "click"
+    },
+    {
+      "id": "nav.benchmarks",
+      "label": "Benchmarks",
+      "icon": "speedometer",
+      "haptic": "click"
+    },
+    {
+      "id": "nav.roster",
+      "label": "Roster",
+      "icon": "person.3",
+      "haptic": "click"
+    },
+    {
+      "id": "nav.members",
+      "label": "Members",
+      "icon": "person.2",
+      "haptic": "click"
+    },
+    {
+      "id": "nav.skills",
+      "label": "Skills",
+      "icon": "star",
+      "haptic": "click"
+    },
+    {
+      "id": "nav.stats",
+      "label": "Stat tracker",
+      "icon": "chart.bar",
+      "haptic": "click"
+    },
+    {
+      "id": "nav.games",
+      "label": "Game history",
+      "icon": "clock.arrow.circlepath",
+      "haptic": "click"
+    },
+    {
+      "id": "nav.analytics",
+      "label": "Analytics",
+      "icon": "chart.line.uptrend.xyaxis",
+      "haptic": "click"
+    },
+    {
+      "id": "nav.calendar",
+      "label": "Calendar",
+      "icon": "calendar",
+      "haptic": "click"
+    },
+    {
+      "id": "nav.gameplan",
+      "label": "Game plan",
+      "icon": "list.bullet.clipboard",
+      "haptic": "click"
+    },
+    {
+      "id": "nav.rules",
+      "label": "Rules",
+      "icon": "book",
+      "haptic": "click"
+    },
+    {
+      "id": "nav.whatsnew",
+      "label": "What's new",
+      "icon": "bell",
+      "haptic": "click"
+    },
+    {
+      "id": "nav.media",
+      "label": "Media",
+      "icon": "photo",
+      "haptic": "click"
+    }
+  ],
+  "timer": {
+    "enabled": true,
+    "presets_seconds": [
+      25,
+      40,
+      60,
+      120,
+      300,
+      600
+    ],
+    "warn_seconds": 10
+  },
+  "cards": {
+    "enabled": false
+  },
+  "complications": {
+    "signal": {
+      "module": "gameday",
+      "tile": "score",
+      "icon": "sportscourt"
+    },
+    "quick_record": {
+      "label": "Log play",
+      "icon": "plus.circle.fill",
+      "module": "gameday"
+    }
+  },
+  "modules": [
+    {
+      "id": "gameday",
+      "label": "Game Day",
+      "icon": "sportscourt",
+      "lockable": true,
+      "timer": true,
+      "actions": [
+        "play.break",
+        "log.gain",
+        "log.loss",
+        "log.incomplete",
+        "log.td",
+        "log.turnover",
+        "log.flag",
+        "log.pat",
+        "game.timeout",
+        "game.undo",
+        "nav.gameday"
+      ],
+      "empty_text": "No game is live. Open Game Day > Live on your iPhone, then lock this screen for the game."
+    },
+    {
+      "id": "practice",
+      "label": "Practice",
+      "icon": "figure.run",
+      "timer": true,
+      "actions": [
+        "nav.practice",
+        "nav.drills",
+        "nav.whiteboard"
+      ],
+      "empty_text": "Swipe for the timer. Tap a screen to open it on your iPhone."
+    },
+    {
+      "id": "stopwatch",
+      "label": "Stopwatch",
+      "icon": "stopwatch",
+      "timer": true,
+      "actions": [
+        "nav.stopwatch",
+        "nav.benchmarks"
+      ],
+      "empty_text": "Swipe for the timer. Tap a screen to open it on your iPhone."
+    },
+    {
+      "id": "team",
+      "label": "Team",
+      "icon": "person.3",
+      "actions": [
+        "nav.roster",
+        "nav.members",
+        "nav.skills"
+      ],
+      "empty_text": "Tap a screen to open it on your iPhone."
+    },
+    {
+      "id": "stats",
+      "label": "Stats",
+      "icon": "chart.bar",
+      "actions": [
+        "nav.stats",
+        "nav.games",
+        "nav.analytics"
+      ],
+      "empty_text": "Tap a screen to open it on your iPhone."
+    },
+    {
+      "id": "plan",
+      "label": "Game plan",
+      "icon": "list.bullet.clipboard",
+      "actions": [
+        "nav.gameplan",
+        "nav.rules"
+      ],
+      "empty_text": "Tap a screen to open it on your iPhone."
+    },
+    {
+      "id": "calendar",
+      "label": "Calendar",
+      "icon": "calendar",
+      "actions": [
+        "nav.calendar"
+      ],
+      "empty_text": "Tap a screen to open it on your iPhone."
+    },
+    {
+      "id": "updates",
+      "label": "What's new",
+      "icon": "bell",
+      "actions": [
+        "nav.whatsnew",
+        "nav.media"
+      ],
+      "empty_text": "Tap a screen to open it on your iPhone."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "slug": "sf-rec-park",
+  "name": "San Francisco Recreation and Parks Youth Sports",
+  "sport": "flag_football",
+  "basis": "league",
+  "season": "2026",
+  "tags": ["mercy_rule", "game_length", "timeouts", "rushing", "scoring"],
+  "note": "From the 2026 Flag Football Rules page. The page does not describe no-run zones or downs, so none are configured.",
+  "field": {
+    "possessionStart": 10
+  },
+  "rules": [
+    {
+      "id": "mercy-first-half",
+      "severity": "must",
+      "title": "Mercy rule",
+      "message": "{lead}-point lead in the 1st half: no QB rush (mercy rule, 21+ lead).",
+      "when": { "all": [
+        { "fact": "half", "value": 1 },
+        { "fact": "lead", "op": "gte", "value": 21 }
+      ] },
+      "tags": ["mercy_rule", "rushing"],
+      "priority": 1,
+      "source": { "unit": 6725, "page": 1, "doc": "SFRPD 2026 Flag Football Rules" }
+    },
+    {
+      "id": "mercy-second-half",
+      "severity": "must",
+      "title": "Mercy rule",
+      "message": "{lead}-point lead with 2 minutes or less in the 2nd half: the game ends.",
+      "when": { "all": [
+        { "fact": "half", "value": 2 },
+        { "fact": "lead", "op": "gte", "value": 20 },
+        { "fact": "timeRemaining", "op": "lte", "value": 120 }
+      ] },
+      "tags": ["mercy_rule"],
+      "priority": 1,
+      "source": { "unit": 6725, "page": 1, "doc": "SFRPD 2026 Flag Football Rules" }
+    },
+    {
+      "id": "time-expired",
+      "severity": "info",
+      "title": "Clock",
+      "message": "Time is up: 6 more plays are played. The game cannot end on a defensive penalty.",
+      "when": { "fact": "timeRemaining", "op": "lte", "value": 0 },
+      "tags": ["game_length"],
+      "priority": 5,
+      "source": { "unit": 6723, "page": 1, "doc": "SFRPD 2026 Flag Football Rules" }
+    },
+    {
+      "id": "timeouts",
+      "severity": "info",
+      "title": "Timeout",
+      "message": "Late in the half: two 1-minute timeouts per game, shared across both halves.",
+      "when": { "all": [
+        { "fact": "timeRemaining", "op": "lte", "value": 120 },
+        { "fact": "timeRemaining", "op": "gt", "value": 0 },
+        { "fact": "timeoutsRemaining", "op": "gte", "value": 1 }
+      ] },
+      "tags": ["timeouts"],
+      "priority": 15,
+      "once": "half",
+      "source": { "unit": 6722, "page": 1, "doc": "SFRPD 2026 Flag Football Rules" }
+    },
+    {
+      "id": "rush-limit",
+      "severity": "info",
+      "title": "Rushing the QB",
+      "message": "At most 2 players may rush the QB, and they start from the 7-yard line, not the line of scrimmage.",
+      "when": { "all": [
+        { "fact": "possession", "value": "defense" },
+        { "fact": "phase", "value": "scrimmage" }
+      ] },
+      "tags": ["rushing"],
+      "priority": 10,
+      "once": "drive",
+      "source": { "unit": 6737, "page": 3, "doc": "SFRPD 2026 Flag Football Rules" }
+    },
+    {
+      "id": "pat",
+      "severity": "info",
+      "title": "Extra point",
+      "message": "Extra point: 1 point from the 5-yard line or 2 points from the 10. An interception on an extra point is a dead ball.",
+      "when": { "fact": "phase", "value": "pat" },
+      "tags": ["scoring"],
+      "priority": 1,
+      "source": { "unit": 6734, "page": 2, "doc": "SFRPD 2026 Flag Football Rules" }
+    }
+  ]
+}

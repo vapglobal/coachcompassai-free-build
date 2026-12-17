@@ -1,0 +1,208 @@
+{
+  "schema": 2,
+  "categories": [
+    {
+      "id": "cc.actionable",
+      "actions": [
+        {
+          "id": "open_target",
+          "title": "Open CoachCompass",
+          "options": [
+            "foreground"
+          ]
+        },
+        {
+          "id": "view_lineup",
+          "title": "View Lineup",
+          "options": [
+            "foreground"
+          ]
+        },
+        {
+          "id": "snooze",
+          "title": "Snooze",
+          "options": []
+        },
+        {
+          "id": "dismiss",
+          "title": "Dismiss",
+          "options": [
+            "destructive"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coach.lineup",
+      "actions": [
+        {
+          "id": "approve_lineup",
+          "title": "Approve Lineup",
+          "options": [
+            "foreground"
+          ]
+        },
+        {
+          "id": "edit_rotation",
+          "title": "Adjust Rotation",
+          "options": [
+            "foreground"
+          ]
+        },
+        {
+          "id": "snooze",
+          "title": "Snooze",
+          "options": []
+        },
+        {
+          "id": "dismiss",
+          "title": "Dismiss",
+          "options": [
+            "destructive"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coach.game_plan",
+      "actions": [
+        {
+          "id": "start_game",
+          "title": "Start Game Tracker",
+          "options": [
+            "foreground"
+          ]
+        },
+        {
+          "id": "whiteboard",
+          "title": "Open Whiteboard",
+          "options": [
+            "foreground"
+          ]
+        },
+        {
+          "id": "snooze",
+          "title": "Snooze",
+          "options": []
+        },
+        {
+          "id": "dismiss",
+          "title": "Dismiss",
+          "options": [
+            "destructive"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coach.game_live",
+      "actions": [
+        {
+          "id": "stop_game",
+          "title": "Stop Game",
+          "options": [
+            "foreground"
+          ]
+        },
+        {
+          "id": "pause_recording",
+          "title": "Pause Recording",
+          "options": [
+            "foreground"
+          ]
+        },
+        {
+          "id": "resume_recording",
+          "title": "Resume Recording",
+          "options": [
+            "foreground"
+          ]
+        },
+        {
+          "id": "dismiss",
+          "title": "Dismiss",
+          "options": [
+            "destructive"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coach.practice",
+      "actions": [
+        {
+          "id": "start_practice",
+          "title": "Start Practice",
+          "options": [
+            "foreground"
+          ]
+        },
+        {
+          "id": "drills",
+          "title": "View Drills",
+          "options": [
+            "foreground"
+          ]
+        },
+        {
+          "id": "snooze",
+          "title": "Snooze",
+          "options": []
+        },
+        {
+          "id": "dismiss",
+          "title": "Dismiss",
+          "options": [
+            "destructive"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coach.moment",
+      "actions": [
+        {
+          "id": "reply",
+          "title": "Reply",
+          "icon": "text.bubble",
+          "options": [],
+          "textInput": {
+            "button": "Send",
+            "placeholder": "Type a reply"
+          }
+        },
+        {
+          "id": "snooze",
+          "title": "Snooze 1 hour",
+          "options": []
+        },
+        {
+          "id": "done",
+          "title": "Mark done",
+          "options": []
+        },
+        {
+          "id": "open",
+          "title": "Open CoachCompass",
+          "options": [
+            "foreground"
+          ]
+        },
+        {
+          "id": "dismiss",
+          "title": "Dismiss",
+          "options": [
+            "destructive"
+          ]
+        }
+      ]
+    }
+  ],
+  "cardCategories": [
+    "coach.moment",
+    "cc.actionable",
+    "coach.lineup",
+    "coach.game_plan",
+    "coach.practice"
+  ]
+}

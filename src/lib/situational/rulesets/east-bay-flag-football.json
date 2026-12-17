@@ -1,0 +1,11 @@
+{
+  "slug": "east-bay-flag-football",
+  "name": "East Bay Flag Football",
+  "sport": "flag_football",
+  "basis": "reference",
+  "season": "2025",
+  "tags": ["no_run_zone", "downs_possession", "mercy_rule"],
+  "inherits": "nfl-flag-national",
+  "note": "An NFL FLAG operator: the reminders come from the NFL FLAG national rulebook as a reference until this league publishes its own situational rules.",
+  "rules": []
+}

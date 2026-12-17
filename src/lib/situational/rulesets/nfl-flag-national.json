@@ -1,0 +1,88 @@
+{
+  "slug": "nfl-flag-national",
+  "name": "NFL FLAG national rules",
+  "sport": "flag_football",
+  "basis": "reference",
+  "season": "2026",
+  "tags": ["no_run_zone", "downs_possession", "mercy_rule"],
+  "note": "A reference set: the NFL FLAG national rulebook. Leagues that follow it use these reminders; a league with its own file uses that instead.",
+  "field": {
+    "playingYards": 50,
+    "firstDownLines": [25, 50],
+    "possessionStart": 5,
+    "downs": 4,
+    "zones": [
+      { "id": "no_run_mid", "label": "No-run zone before midfield", "from": 20, "to": 24 },
+      { "id": "no_run_goal", "label": "No-run zone at the goal", "from": 45, "to": 50 }
+    ]
+  },
+  "rules": [
+    {
+      "id": "no-run-goal",
+      "severity": "must",
+      "title": "No-run zone",
+      "message": "No-run zone: pass only. Every play must be a forward pass across the line of scrimmage.",
+      "when": { "all": [
+        { "fact": "possession", "value": "offense" },
+        { "fact": "phase", "value": "scrimmage" },
+        { "fact": "zone", "value": "no_run_goal" }
+      ] },
+      "tags": ["no_run_zone"],
+      "priority": 1,
+      "source": { "unit": 6421, "page": 7, "doc": "NFL FLAG national rulebook" }
+    },
+    {
+      "id": "no-run-mid",
+      "severity": "must",
+      "title": "No-run zone",
+      "message": "No-run zone before midfield: pass only to earn the first down.",
+      "when": { "all": [
+        { "fact": "possession", "value": "offense" },
+        { "fact": "phase", "value": "scrimmage" },
+        { "fact": "zone", "value": "no_run_mid" }
+      ] },
+      "tags": ["no_run_zone"],
+      "priority": 1,
+      "source": { "unit": 6494, "page": 11, "doc": "NFL FLAG national rulebook" }
+    },
+    {
+      "id": "punt-or-play",
+      "severity": "info",
+      "title": "3rd down",
+      "message": "3rd down: the referee will ask your head coach to call Punt or Play. Decide right away or risk a delay of game.",
+      "when": { "all": [
+        { "fact": "possession", "value": "offense" },
+        { "fact": "phase", "value": "scrimmage" },
+        { "fact": "down", "value": 3 }
+      ] },
+      "tags": ["downs_possession"],
+      "priority": 5,
+      "once": "drive",
+      "source": { "unit": 6376, "page": 3, "doc": "NFL FLAG national rulebook" }
+    },
+    {
+      "id": "fourth-down",
+      "severity": "info",
+      "title": "4th down",
+      "message": "4th down: a Punt call is final. Going for it and stopping short of midfield gives them the ball where the play ended.",
+      "when": { "all": [
+        { "fact": "possession", "value": "offense" },
+        { "fact": "phase", "value": "scrimmage" },
+        { "fact": "down", "value": 4 }
+      ] },
+      "tags": ["downs_possession"],
+      "priority": 5,
+      "source": { "unit": 6374, "page": 3, "doc": "NFL FLAG national rulebook" }
+    },
+    {
+      "id": "mercy-35",
+      "severity": "must",
+      "title": "Mercy rule",
+      "message": "35-point lead: the game ends in regular season play (teams may agree to keep playing).",
+      "when": { "fact": "lead", "op": "gte", "value": 35 },
+      "tags": ["mercy_rule"],
+      "priority": 1,
+      "source": { "unit": 6425, "page": 8, "doc": "NFL FLAG national rulebook" }
+    }
+  ]
+}

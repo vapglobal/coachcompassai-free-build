@@ -1,0 +1,10 @@
+{
+  "slug": "next-level-sports",
+  "name": "Next Level Sports",
+  "sport": "flag_football",
+  "basis": "league",
+  "season": "2026-27",
+  "tags": [],
+  "note": "The parsed Next Level pages (season operations, rostering, girls leagues) do not state in-game situation rules such as no-run zones, downs or a mercy rule, so no situational reminders are configured. Add rules here when the league publishes a rulebook.",
+  "rules": []
+}
